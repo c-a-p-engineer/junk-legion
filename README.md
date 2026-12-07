@@ -6,14 +6,18 @@ A modular robot survivor game. Salvage, attach, fight, dismantle, and rebuild yo
 
 ## Play
 
-https://c-a-p-engineer.github.io/junk-legion/ （GitHub Pages公開後）
+https://c-a-p-engineer.github.io/junk-legion/
 
-## Prototype 0.1
+## Prototype 0.2
 
 - Canvas 2D / vanilla JavaScript、依存パッケージなし。PC・タッチ操作。
 - 自動射撃、部品回収、方向指定で砲台・装甲・推進器を増設。
 - 個別HP、接続グラフの切断、緊急パージによる軽量化と範囲攻撃。
 - 追跡・回収・射撃型の敵、残骸による敵の成長、4分で大型ボス出現。5分生存またはボス撃破で勝利。
+
+## Smartphone — one-thumb mode
+
+縦画面に収まるHUDと下部操作。画面下側を親指でドラッグして移動し、指を離すと戦闘時間が停止する。停止中に下部ボタンで部品を装着・パージでき、次のドラッグで再開。装着方向は最後の移動方向、パージはその反対方向を優先する。攻撃・残骸回収は自動。独立した停止ボタンも利用可能。
 
 ## Controls
 
