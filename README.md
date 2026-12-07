@@ -8,12 +8,20 @@ A modular robot survivor game. Salvage, attach, fight, dismantle, and rebuild yo
 
 https://c-a-p-engineer.github.io/junk-legion/
 
-## Prototype 0.3
+## Prototype 0.4
 
 - Canvas 2D / vanilla JavaScript、依存パッケージなし。PC・タッチ操作。
 - 自動射撃、部品回収、方向指定で砲台・装甲・推進器を増設。
 - 個別HP、接続グラフの切断、緊急パージによる軽量化と範囲攻撃。
 - 追跡・回収・射撃型の敵、残骸による敵の成長、4分で大型ボス出現。5分生存またはボス撃破で勝利。
+
+## Frame & Deck
+
+- 初期フレーム：コア・砲台・装甲・推進器。初期カメラを寄せ、接続範囲に合わせて引く。
+- Signal：時間経過、撃破、危険時パージ、移動中のニアミスで獲得（最大100）。回収部品とは独立。
+- 3枚の手札、8種類の戦術カード。Signalを消費し、使った手札は山札から補充。山札が尽きたら捨て札をシャッフル。
+- PC: 4 / 5 / 6 で手札を使用。スマホ: 指を離して戦術停止、カードまたは回収部品をタップ。
+- オリジナルSVG画像9点（フレーム・カード8種）。外部画像・ネットワーク依存なし。
 
 ## Visual update
 
