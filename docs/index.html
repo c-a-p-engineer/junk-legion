@@ -23,10 +23,38 @@ body.thumb .overlay article{padding:8px 8px 22px;width:100%}
 body.thumb .overlay button{width:100%;min-height:54px;font-size:17px}
 body.thumb .overlay p{margin:9px 0;font-size:13px}
 @media(max-height:570px){body.thumb .hud{grid-template-columns:repeat(6,minmax(0,1fr))}body.thumb .stat{padding:2px}body.thumb .stat label{font-size:8px}body.thumb .actions{grid-template-columns:repeat(5,minmax(0,1fr))}body.thumb .actions #purge{grid-column:span 1}body.thumb .actions button{min-height:42px;font-size:11px}body.thumb .overlay h2{font-size:22px}body.thumb .overlay p{font-size:11px}}
-</style></head><body><main><header><div><h1>JUNK LEGION</h1><small>機械生態系サバイバー / PROTOTYPE 0.2</small></div><button id="pause">一時停止</button></header>
+
+/* Wide-screen industrial combat HUD */
+body{background:#080e13}main{max-width:none;height:100dvh;min-height:0;padding:0;gap:0;overflow:hidden;position:relative}
+header{position:absolute;top:0;left:0;right:0;z-index:2;padding:8px 12px;background:linear-gradient(#081019ed,#081019a8);pointer-events:none}
+header button{pointer-events:auto}header h1{font-size:clamp(19px,3vw,28px);font-style:italic;letter-spacing:.14em;color:#e2fff8;text-shadow:0 0 18px #43e7bf77}header small{font-size:10px;letter-spacing:.12em;color:#a3aebd}
+.hud{position:absolute;z-index:2;top:57px;left:10px;right:10px;pointer-events:none;gap:4px;max-width:820px}
+.stat{background:#0b1824c9;border:0;border-left:2px solid #47c8b9;border-radius:0;padding:4px 8px;backdrop-filter:blur(3px)}.stat label{color:#a9c5c9;letter-spacing:.08em}.stat strong{color:#f1ffff}
+.arena{position:absolute;inset:0;min-height:0;height:auto;flex:none;border:0;border-radius:0}
+.message{position:absolute;z-index:2;bottom:76px;left:0;right:0;pointer-events:none;text-shadow:0 2px 6px #000}
+.controls{position:absolute;z-index:3;bottom:17px;left:12px;right:12px;gap:7px;pointer-events:none}.controls button{pointer-events:auto}.help{display:none}
+button{border:1px solid #476d78;background:linear-gradient(160deg,#25404e,#101d29);border-radius:4px;box-shadow:inset 0 1px #c1e7eb22,0 3px 10px #0008;letter-spacing:.04em}button:active,.selected{background:#22665b;border-color:#71f7d5}
+.overlay{z-index:4;background:radial-gradient(ellipse at 50% 47%,#102d37d9,#05090ef2 75%);align-items:center}.overlay article{max-width:450px}.overlay h2{font-style:italic;letter-spacing:.07em;text-shadow:0 0 28px #4de2cb55;font-weight:1000}.overlay button{background:linear-gradient(110deg,#bcffdd,#43ddc3);color:#0a2228;border-radius:3px;letter-spacing:.17em}
+body.thumb main{max-width:none;height:100dvh;padding:0;gap:0}
+body.thumb header{top:0;padding:8px 9px 4px}body.thumb header h1{font-size:19px}
+body.thumb .hud{top:36px;left:7px;right:7px;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+body.thumb .stat{padding:2px 6px}body.thumb .stat label{font-size:9px}body.thumb .stat strong{font-size:14px;line-height:1.15}
+body.thumb .arena{position:absolute;inset:0;height:auto;min-height:0}
+body.thumb .controls{position:absolute;bottom:max(7px,env(safe-area-inset-bottom));left:7px;right:7px;display:block;background:linear-gradient(transparent,#07111be8);padding:5px 0 0}
+body.thumb .actions{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+body.thumb .actions #gun,body.thumb .actions #armor,body.thumb .actions #boost{grid-column:span 2;min-height:45px}
+body.thumb .actions #purge{grid-column:span 4;min-height:48px;background:linear-gradient(150deg,#7e4225,#392018);border-color:#e38a4e}
+body.thumb #mobilePause{grid-column:span 2;min-height:48px}
+body.thumb .message{bottom:calc(111px + env(safe-area-inset-bottom));font-size:11px;background:none}
+body.thumb #thumbHint{bottom:calc(130px + env(safe-area-inset-bottom));background:none;text-shadow:0 2px 5px #000}
+body.thumb .overlay{align-items:center;padding:18px 12px;bottom:0}.overlay[hidden]{display:none}
+body.thumb .overlay article{max-width:350px;padding:20px}
+@media(max-height:570px){body.thumb .hud{grid-template-columns:repeat(6,minmax(0,1fr))}body.thumb .actions{grid-template-columns:repeat(5,minmax(0,1fr))}body.thumb .actions #gun,body.thumb .actions #armor,body.thumb .actions #boost,body.thumb .actions #purge,body.thumb #mobilePause{grid-column:span 1;min-height:42px}body.thumb .message{bottom:57px}body.thumb #thumbHint{bottom:77px}}
+</style></head><body><main><header><div><h1>JUNK LEGION</h1><small>機械生態系サバイバー / PROTOTYPE 0.3</small></div><button id="pause">一時停止</button></header>
 <div class="hud"><div class="stat"><label>CORE HP</label><strong id="hp">100</strong><div class="bar"><i id="hpbar" style="width:100%"></i></div></div><div class="stat"><label>TIME / 5:00</label><strong id="time">0:00</strong></div><div class="stat"><label>撃破</label><strong id="kills">0</strong></div><div class="stat"><label>重量</label><strong id="mass">5</strong></div><div class="stat"><label>機動力</label><strong id="speed">205</strong></div><div class="stat"><label>敵の回収</label><strong id="lost">0</strong></div></div>
-<section class="arena"><canvas id="field" aria-label="戦闘フィールド"></canvas><div id="thumbHint">親指でドラッグして移動</div><div class="overlay" id="overlay"><article><h2 id="headline">JUNK LEGION</h2><p id="summary">壊して、奪って、組み上がれ。<br>残骸を回収して機体を増設し、危険になったら部品を切り離せ。敵も残骸を奪い、成長する。5分生存、または母機撃破で勝利。</p><button id="start">出撃する</button><p><small>PC：WASD / 矢印　スマホ：親指でドラッグ・離すと戦術停止</small></p></article></div></section>
+<section class="arena"><canvas id="field" aria-label="戦闘フィールド"></canvas><div id="thumbHint">親指でドラッグして移動</div><div class="overlay" id="overlay"><article><h2 id="headline">JUNK LEGION</h2><p id="summary"><span style="font-size:11px;letter-spacing:.2em;color:#80f1d9">SECTOR 07 / SCRAP WAR</span><br>壊して、奪って、組み上がれ。<br>残骸を回収して機体を増設し、危険になったら部品を切り離せ。敵も残骸を奪い、成長する。5分生存、または母機撃破で勝利。</p><button id="start">出撃する</button><p><small>PC：WASD / 矢印　スマホ：親指でドラッグ・離すと戦術停止</small></p></article></div></section>
 <div class="message" id="message"></div><div class="controls"><div class="group dirs"><small>装着・分離方向</small><button data-dir="-1,0" aria-label="左">←</button><button data-dir="0,-1" aria-label="上">↑</button><button data-dir="0,1" aria-label="下">↓</button><button data-dir="1,0" aria-label="右">→</button></div><div class="group actions"><button id="gun">砲台 1</button><button id="armor">装甲 1</button><button id="boost">推進 1</button><button class="purge" id="purge">パージ Q</button><button id="mobilePause">停止</button></div></div><p class="help">1：砲台 / 2：装甲 / 3：推進器　Q・Space：緊急パージ　P：一時停止。接続方向を選んで部品を追加。接続部を失うとその先の部品も脱落する。黄色の敵は残骸を回収して強化される。</p></main><script>
+function baseZoom(w,h,thumb){return thumb?Math.max(.31,Math.min(.72,w/1030,h/1260)):Math.max(.48,Math.min(1,w/1550,h/890))}
 function thumbControl(){
  let last=[0,-1];
  return {
@@ -37,7 +65,7 @@ function thumbControl(){
 }
 function createGame(random=Math.random){
  const kinds={core:{hp:100,mass:3,color:"#59edda",name:"CORE"},gun:{hp:24,mass:2,color:"#ffb858",name:"砲台"},armor:{hp:75,mass:4,color:"#93a6c4",name:"装甲"},boost:{hp:22,mass:1,color:"#9c8bff",name:"推進器"}};
- const dirs=[[1,0],[-1,0],[0,1],[0,-1]], cell=24, limit=980;
+ const dirs=[[1,0],[-1,0],[0,1],[0,-1]], cell=24, limit=2200;
  const d=(x,y,a,b)=>Math.hypot(x-a,y-b), clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
  const part=(type,x,y)=>({type,x,y,hp:kinds[type].hp,cd:0,aim:0});
  const s={x:0,y:0,t:0,parts:[part("core",0,0),part("gun",0,-1)],stock:{gun:1,armor:1,boost:1},enemies:[],shots:[],scrap:[],fx:[],kills:0,scavenged:0,purges:0,spawn:0,spawnedBoss:false,status:"run",face:[0,-1],burst:0,boostCd:0,inv:0,notice:"残骸を集めて、機体を組み替えろ。",noticeT:4};
@@ -75,7 +103,7 @@ function createGame(random=Math.random){
 }
 (function browser(){
  const $=id=>document.getElementById(id),c=$("field"),ctx=c.getContext("2d"),keys=new Set();let g=createGame(),w=0,h=0,dpr=1,paused=false,started=false,last=0,joy=null,notice="",frame=0,selected=[0,-1],thumb=false,zoom=1;const tc=thumbControl();
- const resize=()=>{thumb=matchMedia("(pointer: coarse)").matches||innerWidth<=600;document.body.classList.toggle("thumb",thumb);const r=c.getBoundingClientRect();w=r.width;h=r.height;zoom=thumb?Math.max(.48,Math.min(1,w/610)):1;dpr=Math.min(2,devicePixelRatio||1);c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)};window.addEventListener("resize",resize);resize();
+ const resize=()=>{thumb=matchMedia("(pointer: coarse)").matches||innerWidth<=600;document.body.classList.toggle("thumb",thumb);const r=c.getBoundingClientRect();w=r.width;h=r.height;zoom=baseZoom(w,h,thumb);dpr=Math.min(2,devicePixelRatio||1);c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)};window.addEventListener("resize",resize);resize();
  const act=t=>{if(started&&!paused){g.attach(t,thumb?tc.direction(t,g.s.face):selected);update()}};
  function start(){g=createGame();started=true;paused=false;keys.clear();joy=null;selected=[0,-1];last=0;$("overlay").hidden=true;$("pause").textContent="一時停止";$("mobilePause").textContent="停止";update()}
  $("start").onclick=start;$("gun").onclick=()=>act("gun");$("armor").onclick=()=>act("armor");$("boost").onclick=()=>act("boost");$("purge").onclick=()=>{if(started&&!paused){g.purge(thumb?tc.direction("purge",g.s.face):selected);update()}};$("pause").onclick=()=>{if(!started||g.s.status!=="run")return;paused=!paused;keys.clear();joy=null;$("pause").textContent=paused?"再開":"一時停止";$("mobilePause").textContent=paused?"再開":"停止"};$("mobilePause").onclick=()=>$("pause").click();
@@ -90,20 +118,47 @@ function createGame(random=Math.random){
  function rect(x,y,a,b,col){ctx.fillStyle=col;ctx.fillRect(x,y,a,b)}
  function circ(x,y,r,col){ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}
  function line(x,y,X,Y,col,width=1){ctx.strokeStyle=col;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(X,Y);ctx.stroke()}
- function draw(){const s=g.s;ctx.setTransform(dpr,0,0,dpr,0,0);rect(0,0,w,h,"#0b121b");ctx.save();ctx.translate(w/2,h/2);ctx.scale(zoom,zoom);ctx.translate(-s.x,-s.y);const vw=w/zoom,vh=h/zoom;
- for(let x=Math.floor((s.x-vw/2)/48)*48;x<s.x+vw/2;x+=48)line(x,s.y-vh/2,x,s.y+vh/2,"#182431");for(let y=Math.floor((s.y-vh/2)/48)*48;y<s.y+vh/2;y+=48)line(s.x-vw/2,y,s.x+vw/2,y,"#182431");
- ctx.strokeStyle="#df8750";ctx.lineWidth=3;ctx.strokeRect(-g.limit,-g.limit,g.limit*2,g.limit*2);
- for(const q of s.scrap){ctx.save();ctx.translate(q.x,q.y);ctx.rotate(q.age*.7);ctx.strokeStyle=g.kinds[q.type].color;ctx.lineWidth=2;ctx.strokeRect(-5,-5,10,10);rect(-2,-2,4,4,g.kinds[q.type].color);ctx.restore()}
- for(const e of s.enemies){ctx.save();ctx.translate(e.x,e.y);ctx.rotate(e.angle);const col=e.type==="hunter"?"#ff697a":e.type==="scav"?"#e1a84f":e.type==="sniper"?"#b49aff":"#ff8b46";rect(-e.r,-e.r,e.r*2,e.r*2,"#372634");ctx.strokeStyle=col;ctx.lineWidth=2;ctx.strokeRect(-e.r,-e.r,e.r*2,e.r*2);rect(-e.r-3,-e.r-2,e.r*.5,e.r*2+4,col);rect(e.r*.2,-3,e.r*.65,6,col);if(e.type==="boss"){for(let i=-1;i<=1;i++)rect(-9,i*15-4,28,8,col)}ctx.restore();rect(e.x-e.r,e.y-e.r-7,e.r*2,3,"#342a38");rect(e.x-e.r,e.y-e.r-7,e.r*2*Math.max(0,e.hp/e.max),3,colSafe(e.type))}
- for(const p of s.parts)for(const q of s.parts)if(Math.abs(p.x-q.x)+Math.abs(p.y-q.y)===1){const [x,y]=g.world(p),[X,Y]=g.world(q);line(x,y,X,Y,"#7895a5",8)}
- for(const p of s.parts){const [x,y]=g.world(p),k=g.kinds[p.type];ctx.save();ctx.translate(x,y);rect(-11,-11,22,22,"#213343");ctx.strokeStyle=k.color;ctx.lineWidth=2;ctx.strokeRect(-10,-10,20,20);rect(-7,-7,14,14,p.type==="core"?"#1b5759":"#344657");if(p.type==="gun"){ctx.rotate(p.aim);rect(-4,-5,17,10,k.color);rect(9,-2,7,4,"#fff1c2")}else if(p.type==="boost"){rect(-6,-6,12,12,"#6757c5");circ(0,0,4,"#d3c5ff")}else if(p.type==="armor"){line(-7,-7,7,7,k.color,3);line(0,-7,7,0,k.color,3)}else{circ(0,0,6,k.color);circ(2,-2,2,"#e4fffd")}ctx.restore();if(p.hp<k.hp){rect(x-10,y+13,20,2,"#482e42");rect(x-10,y+13,20*Math.max(0,p.hp/k.hp),2,k.color)}}
- for(const b of s.shots){circ(b.x,b.y,b.enemy?4:3,b.enemy?"#ff5579":"#ffe5a0");line(b.x,b.y,b.x-b.vx*.022,b.y-b.vy*.022,b.enemy?"#b33c68":"#eaa74e",2)}
- for(const f of s.fx){ctx.globalAlpha=Math.min(1,f.life*4);ctx.strokeStyle=f.color;ctx.lineWidth=2;ctx.beginPath();ctx.arc(f.x,f.y,f.r+(1-f.life)*13,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1}
- ctx.restore();if(joy){circ(joy.x,joy.y,42,"#ffffff16");circ(joy.x+joy.dx,joy.y+joy.dy,18,"#6fe9d277")}
- if(thumb&&started&&!paused&&!joy&&g.s.status==="run"){rect(0,0,w,28,"#12283cbb");ctx.fillStyle="#b8f5e5";ctx.font="bold 11px system-ui";ctx.textAlign="center";ctx.fillText("TACTICAL HOLD / 部品を選択できます",w/2,18)}
+ function poly(points,fill,stroke,width=1){ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke()}}
+ function ring(x,y,r,color,width=1){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()}
+ function bevel(r,fill,edge){const c=r*.28;poly([[-r+c,-r],[r-c,-r],[r,-r+c],[r,r-c],[r-c,r],[-r+c,r],[-r,r-c],[-r,-r+c]],fill,edge,1.5)}
+ function glow(x,y,r,col){circ(x,y,r,col);circ(x,y,r*.42,"#f0ffff")}
+ function floor(x,y,vw,vh){const tile=180,x0=Math.floor((x-vw/2)/tile)*tile,y0=Math.floor((y-vh/2)/tile)*tile;
+ for(let i=x0;i<x+vw/2;i+=tile)for(let j=y0;j<y+vh/2;j+=tile){let n=(Math.imul(i|0,73856093)^Math.imul(j|0,19349663))>>>0;rect(i+1,j+1,tile-2,tile-2,["#101b22","#142129","#121f25","#16232b"][n%4]);rect(i+6,j+6,4,4,"#283a40");rect(i+tile-10,j+tile-10,4,4,"#283a40");
+ if(n%9===0){rect(i+12,j+12,42,13,"#28363a");for(let k=0;k<6;k++)line(i+15+k*6,j+14,i+15+k*6,j+23,"#9b783d",2)}
+ if(n%7===0){ctx.strokeStyle="#34464a";ctx.lineWidth=2;ctx.strokeRect(i+15,j+30,tile-30,tile-60);for(let k=0;k<5;k++)line(i+28,j+44+k*9,i+58,j+44+k*9,"#293b40",2)}
+ if(n%11===0){ctx.fillStyle="#34444a";ctx.font="bold 17px monospace";ctx.textAlign="left";ctx.fillText("S-"+String(n%100).padStart(2,"0"),i+15,j+tile-20)}
+ }}
+ function enemyArt(e){const col=e.type==="hunter"?"#ff536e":e.type==="scav"?"#edbc56":e.type==="sniper"?"#b49aff":"#ff8646";ctx.save();ctx.translate(e.x,e.y);ctx.rotate(e.angle);ctx.scale(e.r/12,e.r/12);circ(2,3,15,"#0007");
+ if(e.type==="hunter"){poly([[-13,-10],[-4,-12],[10,-7],[15,0],[10,7],[-4,12],[-13,10],[-8,0]],"#39434d",col,1.5);poly([[-12,-10],[4,-15],[7,-9],[-6,-5]],"#6c737b","#10191f");poly([[-12,10],[4,15],[7,9],[-6,5]],"#6c737b","#10191f");glow(9,0,3,col)}
+ else if(e.type==="scav"){bevel(10,"#534838",col);for(const d of [-1,1]){line(-8,d*5,4,d*13,"#6f6449",3);poly([[2,d*13],[11,d*10],[7,d*5]],"#d7ad58","#24231e")}glow(4,0,3,col);rect(-8,-3,5,6,"#c3a050")}
+ else if(e.type==="sniper"){rect(-13,-9,24,5,"#505264");rect(-13,4,24,5,"#505264");bevel(8,"#34344b",col);rect(-3,-3,19,6,"#8e81be");rect(13,-2,4,4,col);glow(0,0,2,col)}
+ else{for(const d of [-1,1]){rect(-14,d*10-3,28,6,"#51434a");for(let k=-11;k<14;k+=6)rect(k,d*10-2,3,4,"#b27756");rect(1,d*7-2,17,4,"#d49a6b")}bevel(12,"#5c4c45",col);bevel(7,"#292c36","#d17b44");glow(0,0,5,col)}
+ ctx.restore();if(e.hp<e.max||e.type==="boss"){rect(e.x-e.r,e.y-e.r-8,e.r*2,3,"#111820");rect(e.x-e.r,e.y-e.r-8,e.r*2*Math.max(0,e.hp/e.max),3,col)}}
+ function moduleArt(p){const [x,y]=g.world(p),k=g.kinds[p.type];ctx.save();ctx.translate(x,y);circ(2,3,14,"#0008");bevel(11,"#52626c","#121b25");bevel(9,"#283b48",k.color);rect(-6,-8,9,2,"#afc0c6");for(const a of [-1,1]){rect(a*8-1,-1,2,3,"#101a23")}
+ if(p.type==="core"){bevel(6,"#174d50","#4ae1c4");ring(0,0,4,"#9effe5",1.5);glow(0,0,2.8,k.color);line(-7,6,7,6,"#75e9ce",1)}
+ else if(p.type==="gun"){ctx.rotate(p.aim);circ(0,0,7,"#8b969b");circ(0,0,5,"#354955");rect(-4,-4,19,8,"#a2adb0");rect(3,-2,13,4,"#4b5962");rect(13,-5,4,10,"#e8b65d");rect(16,-2,3,4,"#ffd27e")}
+ else if(p.type==="armor"){bevel(7,"#7e92a1","#b8c9d1");poly([[-7,-5],[4,-7],[7,-4],[-4,7],[-7,4]],"#b8c8cc");line(-6,7,7,-6,"#314652",2)}
+ else{ctx.rotate(Math.atan2(g.s.face[1],g.s.face[0]));rect(-8,-6,12,12,"#606080");rect(-12,-5,6,10,"#a59ce9");if(joy||g.s.burst>0){poly([[-12,-4],[-22-(g.s.t*80%8),0],[-12,4]],"#7756e8");poly([[-12,-2],[-18,0],[-12,2]],"#bdfbff")}glow(0,0,3,k.color)}
+ ctx.restore();if(p.hp<k.hp){rect(x-10,y+13,20,2,"#392531");rect(x-10,y+13,20*Math.max(0,p.hp/k.hp),2,k.color)}}
+ function draw(){const s=g.s;ctx.setTransform(dpr,0,0,dpr,0,0);rect(0,0,w,h,"#0b141b");const z=zoom*Math.max(.78,1-s.parts.length*.009);ctx.save();ctx.translate(w/2,h/2);ctx.scale(z,z);ctx.translate(-s.x,-s.y);const vw=w/z,vh=h/z;floor(s.x,s.y,vw,vh);
+ ctx.strokeStyle="#ce8b43";ctx.lineWidth=5;ctx.strokeRect(-g.limit,-g.limit,g.limit*2,g.limit*2);ctx.strokeStyle="#795531";ctx.lineWidth=14;ctx.strokeRect(-g.limit-11,-g.limit-11,(g.limit+11)*2,(g.limit+11)*2);
+ ring(s.x,s.y,95,"#62d9c52e",1.5);
+ for(const q of s.scrap){const col=g.kinds[q.type].color;ctx.save();ctx.translate(q.x,q.y);ctx.rotate(q.age*.9);bevel(6,"#394852",col);rect(-3,-2,6,4,col);ctx.restore();ring(q.x,q.y,10+Math.sin(q.age*3)*2,col+"55",1)}
+ for(const e of s.enemies)enemyArt(e);
+ for(const p of s.parts)for(const q of s.parts)if(Math.abs(p.x-q.x)+Math.abs(p.y-q.y)===1){const [x,y]=g.world(p),[X,Y]=g.world(q);line(x,y,X,Y,"#101820",10);line(x,y,X,Y,"#8097a1",6);line(x,y,X,Y,"#b4c8cd",2)}
+ for(const p of s.parts)moduleArt(p);
+ ring(s.x,s.y,17,"#72e3cd88",1.3);
+ for(const b of s.shots){const col=b.enemy?"#ff5174":"#ffca68";line(b.x,b.y,b.x-b.vx*.04,b.y-b.vy*.04,col+"45",9);line(b.x,b.y,b.x-b.vx*.025,b.y-b.vy*.025,col,4);circ(b.x,b.y,2.6,"#fff7dc")}
+ for(const f of s.fx){const a=Math.min(1,f.life*3),r=f.r+(1-f.life)*19;ctx.globalAlpha=a;ring(f.x,f.y,r,f.color,2.5);for(let i=0;i<7;i++){const ang=i*2.399+f.x*.1,rr=r*.8;line(f.x+Math.cos(ang)*rr,f.y+Math.sin(ang)*rr,f.x+Math.cos(ang)*(rr+8),f.y+Math.sin(ang)*(rr+8),f.color,2)}ctx.globalAlpha=1}
+ ctx.restore();
+ const v=ctx.createRadialGradient(w/2,h/2,Math.min(w,h)*.22,w/2,h/2,Math.hypot(w,h)*.58);v.addColorStop(0,"#0000");v.addColorStop(1,"#02060b9c");rect(0,0,w,h,v);
+ // Direction markers for threats outside the visible combat area.
+ for(const e of s.enemies){const dx=(e.x-s.x)*z,dy=(e.y-s.y)*z;if(Math.abs(dx)<w/2-15&&Math.abs(dy)<h/2-120)continue;if(Math.hypot(dx,dy)>800*z&&e.type!=="boss")continue;const scale=Math.min((w/2-12)/Math.max(1,Math.abs(dx)),Math.max(20,h/2-130)/Math.max(1,Math.abs(dy)));if(scale>=1)continue;ctx.save();ctx.translate(w/2+dx*scale,h/2+dy*scale);ctx.rotate(Math.atan2(dy,dx));poly([[6,0],[-4,-4],[-4,4]],e.type==="boss"?"#ffb066":"#ff657c88");ctx.restore()}
+ if(s.spawnedBoss){const boss=s.enemies.find(e=>e.type==="boss");if(boss){const bw=Math.min(w*.64,360),by=thumb?106:118;rect((w-bw)/2,by,bw,5,"#39252a");rect((w-bw)/2,by,bw*Math.max(0,boss.hp/boss.max),5,"#fa8753");ctx.fillStyle="#ffc391";ctx.font="10px monospace";ctx.textAlign="center";ctx.fillText("FACTORY / BOSS",w/2,by-4)}}
+ if(joy){ring(joy.x,joy.y,39,"#8ee5d15c",1.5);ring(joy.x,joy.y,24,"#8ee5d12b",1);circ(joy.x+joy.dx*.78,joy.y+joy.dy*.78,13,"#6fe9d255");ring(joy.x+joy.dx*.78,joy.y+joy.dy*.78,13,"#b3fff1aa")}
+ if(thumb&&started&&!paused&&!joy&&g.s.status==="run"){ctx.fillStyle="#b8f5e5";ctx.font="bold 10px monospace";ctx.textAlign="center";ctx.fillText("TACTICAL HOLD",w/2,h*.5-39)}
  if(paused){rect(0,0,w,h,"#0008");ctx.fillStyle="#fff";ctx.font="bold 20px system-ui";ctx.textAlign="center";ctx.fillText("PAUSED",w/2,h/2)}
  }
- function colSafe(t){return t==="scav"?"#e1a84f":t==="sniper"?"#b49aff":"#ff697a"}
  function loop(ts){const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;if(started&&!paused&&g.s.status==="run"){let x=Number(keys.has("KeyD")||keys.has("ArrowRight"))-Number(keys.has("KeyA")||keys.has("ArrowLeft")),y=Number(keys.has("KeyS")||keys.has("ArrowDown"))-Number(keys.has("KeyW")||keys.has("ArrowUp"));if(joy){x=joy.dx/48;y=joy.dy/48}if(Math.hypot(x,y)>1){const m=Math.hypot(x,y);x/=m;y/=m}if(!tc.held(thumb,joy,Math.hypot(x,y)>0))g.step(dt,x,y);if(g.s.status!=="run"){$("overlay").hidden=false;$("headline").textContent=g.s.status==="win"?"SURVIVED":"CORE LOST";$("summary").textContent="撃破 "+g.s.kills+"機 / 生存 "+Math.floor(g.s.t)+"秒 / パージ "+g.s.purges+"回";$("start").textContent="もう一度出撃";update()}}if(frame++%6===0)update();draw();requestAnimationFrame(loop)}update();requestAnimationFrame(loop)
 })();
 </script></body></html>
